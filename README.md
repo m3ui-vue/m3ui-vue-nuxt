@@ -165,7 +165,9 @@ can't. With `cookies`, the window's size is kept in a cookie too (`m3-viewport`)
 render on the server for the user's screen (one in a narrower column corrects itself on the client). On a first visit
 there's no cookie yet: with `@m3ui-vue/m3ui-vue` 1.2.0 or later the server renders for a size standing for the kind of
 device (a phone, a tablet or a desktop, from `Sec-CH-UA-Mobile` and the user agent), and the layout settles on the exact
-one once the page is interactive; before 1.2.0, the compact layout. With `viewportHints`, Chromium sends the exact size
+one once the page is interactive; before 1.2.0, the compact layout. From 1.17.0, `MNavigationSuite` doesn't trust that
+guess: it renders the bar and the rail and lets CSS media queries show the right one from the first paint, then keeps
+only that one once mounted, so a narrow desktop window or an iPad passing for a Mac doesn't jump on hydration. With `viewportHints`, Chromium sends the exact size
 on a first visit too: the server asks for it (`Accept-CH` / `Critical-CH: Sec-CH-Viewport-Width,
 Sec-CH-Viewport-Height`) and Chromium repeats that first request once with it.
 
