@@ -50,7 +50,24 @@ The theme and the palettes are Tailwind CSS, so they go in your own stylesheet, 
 ```
 
 Load the fonts as the [library's README](https://github.com/m3ui-vue/m3ui-vue#fonts) says (Roboto and Material Symbols),
-for example in `app.head.link`.
+for example in `app.head.link`, the icons apart with `display=block` so they never show as their names:
+
+```ts
+// nuxt.config.ts
+app: {
+  head: {
+    link: [
+      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap' },
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block' },
+    ],
+  },
+},
+```
+
+If the text visibly switches from the system font to Roboto after a reload, use `display=optional` on the text link, or
+let [@nuxt/fonts](https://fonts.nuxt.com) serve Roboto: it self-hosts it and gives the fallback Roboto's metrics, so the
+swap moves nothing. The module doesn't load fonts itself: which ones, and how, stays your app's choice.
 
 ## Usage
 
