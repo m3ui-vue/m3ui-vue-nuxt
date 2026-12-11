@@ -95,6 +95,7 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useThemeTokens` | `useM3ThemeTokens` |
 | `useColorPalette` | `useM3ColorPalette` |
 | `useToast` | `useM3Toast` |
+| `useSnackbarHost` (2.0.0) | `useM3SnackbarHost` |
 | `useConfirm` | `useM3Confirm` |
 | `useUndo` | `useM3Undo` |
 | `useNotification` | `useM3Notification` |
@@ -105,7 +106,7 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useFireworks` | `useM3Fireworks` |
 | `useReactions` | `useM3Reactions` |
 | `useContainerTransform` | `useM3ContainerTransform` |
-| `useFieldBg`, `useDebounce`, `useAutoGrow`, `usePageProgress`, `useSpring`, `useScrollReveal` | `useM3FieldBg`, `useM3Debounce`, `useM3AutoGrow`, `useM3PageProgress`, `useM3Spring`, `useM3ScrollReveal` |
+| `useFieldBg`, `useDebounce`, `useAutoGrow`, `usePageProgress`, `useSpring`, `useScrollReveal`, `useScrollSpy` (2.0.1) | `useM3FieldBg`, `useM3Debounce`, `useM3AutoGrow`, `useM3PageProgress`, `useM3Spring`, `useM3ScrollReveal`, `useM3ScrollSpy` |
 | `useMap`, `useMapLayers`, `useMapFilter` (with `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |
 | `useMediaPlayer`, `useFlow`, `useFlowNode`, `useGantt`, `useResourceTimeline`, `useDrawing`, `useFloorPlan` (`@m3ui-vue/m3ui-vue` 1.3.0; `useFloorPlan` 1.3.1) | `useM3MediaPlayer`, `useM3Flow`, `useM3FlowNode`, `useM3Gantt`, `useM3ResourceTimeline`, `useM3Drawing`, `useM3FloorPlan` |
 | `usePdf` (1.3.0, needs `pdfjs-dist`) | `useM3Pdf` |

@@ -12,10 +12,10 @@ describe('dir', async () => {
   })
 
   it('renders the drawer on the page\'s side from the server on, so hydration doesn\'t move it', async () => {
-    // Needs m3ui-vue ≥ 1.9.0 (createM3UI({ dir })): an older one renders it left to right on the server
+    // Needs m3ui-vue ≥ 1.9.0 (createM3UI({ dir })): an older one renders it left to right on the server. Since 2.0.0
+    // the standard drawer has no border to tell the side by: it marks it
     const drawer = (await $fetch<string>('/')).match(/<[a-z]+ [^>]*class="nd-inline [^"]*"/)?.[0]
-    expect(drawer).toContain('border-l ')
-    expect(drawer).not.toContain('border-r ')
+    expect(drawer).toContain('data-side="right"')
   })
 
   it('ripple: false turns the ripple off from the server render on', async () => {

@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.11.0] - 2026-12-11
+
+### Changed
+- Works with `@m3ui-vue/m3ui-vue` 2 (peer `^1.1.3 || ^2.0.0`); tested with 2.0.2, whose date dialogs mounted open no longer cause a hydration mismatch
+- README: `useM3SnackbarHost` and `useM3ScrollSpy` in the auto-imported composables
+
 ## [0.10.0] - 2026-12-05
 
 ### Added
