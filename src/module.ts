@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { addComponent, addImports, addPlugin, addTemplate, addTypeTemplate, createResolver, defineNuxtModule, hasNuxtModule, resolvePath, tryResolveModule, useLogger } from '@nuxt/kit'
 import type { M3Locale, M3UIOptions } from '@m3ui-vue/m3ui-vue'
+import { OPTIONAL_ENTRIES } from './optionalEntries'
 
 const LIB = '@m3ui-vue/m3ui-vue'
 
@@ -10,20 +11,6 @@ const LOCALE_PRESETS = { es: 'esLocale', fr: 'frLocale', pt: 'ptLocale', de: 'de
 export type LocalePreset = keyof typeof LOCALE_PRESETS | 'en'
 /** Presets of right-to-left languages: they set `dir="rtl"` unless `dir` says otherwise */
 const RTL_PRESETS: readonly string[] = ['ar']
-
-/** Components living in their own entry point, registered only when their optional peer dependency is installed. */
-const OPTIONAL_ENTRIES: Record<string, string> = {
-  [`${LIB}/chart`]: 'chart.js',
-  [`${LIB}/code-editor`]: 'codemirror',
-  [`${LIB}/markdown`]: 'markdown-it',
-  [`${LIB}/rich-text-editor`]: '@tiptap/vue-3',
-  [`${LIB}/terminal`]: '@xterm/xterm',
-  [`${LIB}/qrcode`]: 'qrcode-generator',
-  [`${LIB}/barcode`]: 'jsbarcode',
-  [`${LIB}/map`]: 'maplibre-gl',
-  [`${LIB}/pdf`]: 'pdfjs-dist',
-  [`${LIB}/pdf-sign`]: 'pdf-lib',
-}
 
 /** What a plugin package declares in its package.json under `m3ui`, so the module can wire it up */
 interface PluginManifest {
@@ -173,9 +160,13 @@ export default defineNuxtModule<ModuleOptions>({
     // An optional entry point counts only when its peer dependency is installed
     const available = new Map<string, boolean>()
     const isAvailable = async (from: string) => {
-      const peer = OPTIONAL_ENTRIES[from]
-      if (!peer) return true
-      if (!available.has(from)) available.set(from, !!(await tryResolveModule(peer, nuxt.options.modulesDir)))
+      const gate = OPTIONAL_ENTRIES[from]
+      if (!gate) return true
+      if (!available.has(from)) {
+        const peers = typeof gate === 'string' ? [gate] : gate
+        const found = await Promise.all(peers.map(peer => tryResolveModule(peer, nuxt.options.modulesDir)))
+        available.set(from, found.every(Boolean))
+      }
       return available.get(from)!
     }
 

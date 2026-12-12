@@ -84,8 +84,11 @@ const toast = useM3Toast()
 ```
 
 Each component is bundled only where it's used. `MChart`, `MCodeEditor`, `MJsonEditor`, `MMarkdown`,
-`MRichTextEditor`, `MTerminal`, `MQRCode`, `MBarcode`, the `MMap` family and `MPdfViewer` are registered when their
-optional dependency is installed (see the library's README); so are `useMap`, `useMapLayers`, `useMapFilter` and `usePdf`.
+`MRichTextEditor`, `MTerminal`, `MQRCode`, `MBarcode`, the `MMap` family, `MPdfViewer`, `MPdfSigner` (`pdf-lib` and
+`pdfjs-dist`), `MParticles` (`@tsparticles/engine` and `@tsparticles/slim`) and `MMath`/`MMathField` (`katex`, the
+`/math-tex` entry) are registered when their optional dependencies are installed (see the library's README); so are
+`useMap`, `useMapLayers`, `useMapFilter`, `usePdf` and `useParticles`. The rest of the math family (`MFunctionPlot`,
+`MMatrix`, the expression parser) needs nothing more.
 
 The composables are prefixed so they can't clash with other modules (`useDevice`, `useTheme`… are common names):
 
