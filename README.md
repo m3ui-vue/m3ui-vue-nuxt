@@ -136,6 +136,8 @@ Everything `createM3UI()` takes, plus what the module itself does:
 | `dir` | | `'rtl'` sets `dir="rtl"` on `<html>` and tells the components on the server, so a drawer renders on the right side from the start (lib 1.9.0). Without it, `'rtl'` with the `'ar'` locale |
 | `ripple` | `true` | `false` turns the press ripple off everywhere, from the server render on (`data-m3-ripple="off"` on `<html>`; lib 1.10.0) |
 | `motionScheme` | `'standard'` | `'expressive'` gives sheets, drawers, menus and the other components that follow the app's scheme M3 Expressive's bouncier springs (`data-m3-motion-scheme` on `<html>`; lib 1.11.0) |
+| `expressive` | `false` | M3 Expressive across the app (lib 2.1.0): buttons morph, fields are tonal, menus/tables/calendar expressive, time pickers vibrant, and `motionScheme`/`colorScheme` default to `'expressive'` (mirrored on `<html>` in the server render) |
+| `defaults` | — | App-wide prop defaults by group (`fields: { tonal: true }`) or component (`MButton: { morph: true }`); an explicit prop always wins (lib 2.1.0) |
 | `reducedMotion` | `'system'` | `'always'` cuts animations down whatever the device says, from the server render on (`data-m3-motion="reduce"` on `<html>`; lib 1.11.0) |
 
 ## With @nuxtjs/i18n

@@ -137,9 +137,14 @@ export default defineNuxtModule<ModuleOptions>({
 
     // The reading direction: set on <html> when given here, else read from the app's own htmlAttrs, and handed to
     // the plugin so server rendering knows it
-    const htmlAttrs = (nuxt.options.app.head.htmlAttrs ??= {}) as { 'dir'?: string, 'data-m3-ripple'?: string, 'data-m3-motion-scheme'?: string, 'data-m3-motion'?: string }
+    const htmlAttrs = (nuxt.options.app.head.htmlAttrs ??= {}) as { 'dir'?: string, 'data-m3-ripple'?: string, 'data-m3-motion-scheme'?: string, 'data-m3-color-scheme'?: string, 'data-m3-motion'?: string }
     if (options.ripple === false) htmlAttrs['data-m3-ripple'] = 'off'
-    if (options.motionScheme === 'expressive') htmlAttrs['data-m3-motion-scheme'] = 'expressive'
+    // `expressive` (lib 2.1.0) also switches both schemes unless they're set: mirrored here so the server HTML matches
+    const expressive = (options as { expressive?: unknown }).expressive === true
+    const motionScheme = options.motionScheme ?? (expressive ? 'expressive' : undefined)
+    const colorScheme = (options as { colorScheme?: string }).colorScheme ?? (expressive ? 'expressive' : undefined)
+    if (motionScheme === 'expressive') htmlAttrs['data-m3-motion-scheme'] = 'expressive'
+    if (colorScheme === 'expressive') htmlAttrs['data-m3-color-scheme'] = 'expressive'
     if (options.reducedMotion === 'always') htmlAttrs['data-m3-motion'] = 'reduce'
     if (options.dir) htmlAttrs.dir = options.dir
     else if (htmlAttrs.dir === 'rtl' || htmlAttrs.dir === 'ltr') plugin.dir = htmlAttrs.dir
