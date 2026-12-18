@@ -101,6 +101,8 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useSnackbarHost` (2.0.0) | `useM3SnackbarHost` |
 | `useConfirm` | `useM3Confirm` |
 | `useUndo` | `useM3Undo` |
+| `useHotkeys` | `useM3Hotkeys` |
+| `useHotkeyRegistry` | `useM3HotkeyRegistry` |
 | `useNotification` | `useM3Notification` |
 | `useLocale` | `useM3Locale` |
 | `useDevice` | `useM3Device` |
