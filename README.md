@@ -107,6 +107,7 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useNotification` | `useM3Notification` |
 | `useLocale` | `useM3Locale` |
 | `useFormat` | `useM3Format` |
+| `useAnnounce` | `useM3Announce` |
 | `useDevice` | `useM3Device` |
 | `useWindowSizeClass` | `useM3WindowSizeClass` |
 | `useConfetti` | `useM3Confetti` |
