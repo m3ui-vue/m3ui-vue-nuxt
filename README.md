@@ -108,6 +108,7 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useLocale` | `useM3Locale` |
 | `useFormat` | `useM3Format` |
 | `useAnnounce` | `useM3Announce` |
+| `useReducedMotion` | `useM3ReducedMotion` |
 | `useDevice` | `useM3Device` |
 | `useWindowSizeClass` | `useM3WindowSizeClass` |
 | `useConfetti` | `useM3Confetti` |
