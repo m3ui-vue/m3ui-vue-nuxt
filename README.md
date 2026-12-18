@@ -103,6 +103,7 @@ The composables are prefixed so they can't clash with other modules (`useDevice`
 | `useUndo` | `useM3Undo` |
 | `useHotkeys` | `useM3Hotkeys` |
 | `useHotkeyRegistry` | `useM3HotkeyRegistry` |
+| `useRouteTransition` | `useM3RouteTransition` |
 | `useNotification` | `useM3Notification` |
 | `useLocale` | `useM3Locale` |
 | `useDevice` | `useM3Device` |
