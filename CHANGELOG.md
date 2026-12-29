@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.12.0] - 2026-12-28
+
+### Changed
+- **`locale: 'auto'` downloads only the language in use** (about 20 kB gzipped) instead of all of them, and another one when the user switches to it, before the text changes. The server renders in the right language as before
+
 ## [0.11.0] - 2026-12-11
 
 ### Changed
