@@ -164,7 +164,8 @@ export default defineNuxtConfig({
 })
 ```
 
-With `'auto'` all seven presets are bundled (about 11 kB gzipped), since the language can change at any time.
+Only the language in use is downloaded (about 20 kB gzipped; nothing in English), before the page renders in it, and
+another one when the user switches to it. The text on screen stays until the new one is ready.
 
 ## Server-side rendering
 

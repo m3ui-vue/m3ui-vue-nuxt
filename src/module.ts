@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { addComponent, addImports, addPlugin, addTemplate, addTypeTemplate, createResolver, defineNuxtModule, hasNuxtModule, resolvePath, tryResolveModule, useLogger } from '@nuxt/kit'
 import type { M3Locale, M3UIOptions } from '@m3ui-vue/m3ui-vue'
 import { OPTIONAL_ENTRIES } from './optionalEntries'
@@ -232,11 +233,26 @@ export default defineNuxtModule<ModuleOptions>({
       }
     }
 
-    // The plugin's options, with the locale preset imported by name so only that one is bundled ('auto' needs them all)
+    // The plugin's options, with the locale preset imported by name so only that one is bundled
     const auto = locale === 'auto'
+    const autoPresets: string[] = []
     const preset = typeof locale === 'string' && locale !== 'en' && !auto ? LOCALE_PRESETS[locale] : undefined
     if (typeof locale === 'string' && locale !== 'en' && !auto && !preset) logger.warn(`Unknown locale preset '${locale}', using English`)
     if (auto) {
+      // The library ships its presets in one file, so importing any of them brings all: each goes in a file of its own
+      // instead (they're plain strings), loaded when its language is the current one
+      const presets = await import(pathToFileURL(join(dirname(entry), 'locales/index.js')).href) as Record<string, Partial<M3Locale> | undefined>
+      for (const [code, name] of Object.entries(LOCALE_PRESETS)) {
+        if (!presets[name]) continue
+        autoPresets.push(code)
+        addTemplate({ filename: `m3ui.locale.${code}.mjs`, getContents: () => `export default ${JSON.stringify(presets[name])}` })
+      }
+      // Nuxt prefetches what a page could import later: that would download every language after all
+      nuxt.hook('build:manifest', (manifest) => {
+        for (const [id, chunk] of Object.entries(manifest)) {
+          if (/m3ui\.locale\.\w+\.mjs$/.test(chunk.src ?? id)) chunk.prefetch = chunk.preload = false
+        }
+      })
       nuxt.hook('modules:done', () => {
         if (!hasNuxtModule('@nuxtjs/i18n')) logger.warn(`locale: 'auto' follows @nuxtjs/i18n, which isn't installed: using English`)
       })
@@ -247,11 +263,10 @@ export default defineNuxtModule<ModuleOptions>({
         preset ? `import { ${preset} } from '${LIB}/locales'` : '',
         ...installed.map((name, i) => `import m3Plugin${i} from '${name}'`),
         `export const plugins = [${installed.map((_, i) => `m3Plugin${i}`).join(', ')}]`,
-        auto ? `import * as presets from '${LIB}/locales'` : '',
         `export const options = ${JSON.stringify(plugin)}`,
         `export const locale = ${preset ?? (typeof locale === 'object' ? JSON.stringify(locale) : 'undefined')}`,
         `export const autoLocale = ${auto}`,
-        `export const localePresets = ${auto ? `{ ${Object.entries(LOCALE_PRESETS).map(([code, name]) => `${code}: presets.${name}`).join(', ')} }` : '{}'}`,
+        `export const localePresets = { ${autoPresets.map(code => `${code}: () => import('#build/m3ui.locale.${code}.mjs')`).join(', ')} }`,
         `export const cookies = ${JSON.stringify(cookies)}`,
         `export const viewportHints = ${JSON.stringify(!!viewportHints)}`,
         `export const themeScript = ${JSON.stringify(themeScript)}`,
@@ -265,7 +280,7 @@ export default defineNuxtModule<ModuleOptions>({
         `  export const plugins: import('vue').Plugin[]`,
         `  export const locale: Partial<import('${LIB}').M3Locale> | undefined`,
         `  export const autoLocale: boolean`,
-        `  export const localePresets: Record<string, Partial<import('${LIB}').M3Locale>>`,
+        `  export const localePresets: Record<string, () => Promise<{ default: Partial<import('${LIB}').M3Locale> }>>`,
         `  export const cookies: boolean`,
         `  export const viewportHints: boolean`,
         `  export const themeScript: boolean`,
@@ -274,5 +289,6 @@ export default defineNuxtModule<ModuleOptions>({
     })
 
     addPlugin(resolver.resolve('./runtime/plugin'))
+    if (auto) addPlugin(resolver.resolve('./runtime/locale'))
   },
 })

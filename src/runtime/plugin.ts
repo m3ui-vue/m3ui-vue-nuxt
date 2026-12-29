@@ -1,8 +1,8 @@
-import { computed } from 'vue'
 import * as m3 from '@m3ui-vue/m3ui-vue'
 import { createM3UI, themeInitScript, type M3InitialState } from '@m3ui-vue/m3ui-vue'
 import { defineNuxtPlugin, useCookie, useHead, useRequestEvent, useRequestHeaders, useRequestURL, useState } from '#app'
-import { autoLocale, cookies, locale, localePresets, options, plugins, themeScript, viewportHints } from '#build/m3ui.options.mjs'
+import { autoLocale, cookies, locale, options, plugins, themeScript, viewportHints } from '#build/m3ui.options.mjs'
+import { useAutoLocale } from './autoLocale'
 
 type Viewport = { width: number, height: number }
 // m3ui-vue ≥ 1.2.0: the cookie, the viewport client hints, or a guess from the kind of device on a first visit
@@ -15,11 +15,6 @@ const HINTS = 'Sec-CH-Viewport-Width, Sec-CH-Viewport-Height'
 // m3ui-vue ≥ 1.13.2: the seed default's CSS for the theme script, generated once per server (the seed doesn't change)
 const seedPaletteCss = (m3 as { seedPaletteCss?: (seed: string, options?: object) => Promise<string> }).seedPaletteCss
 let seedCss: Promise<string | undefined> | undefined
-
-interface I18n {
-  locale: { value: string }
-  localeProperties?: { value: { language?: string } }
-}
 
 export default defineNuxtPlugin({
   name: 'm3ui',
@@ -57,15 +52,8 @@ export default defineNuxtPlugin({
         } as M3InitialState
       : host ? { host } as M3InitialState : undefined
 
-    // locale: 'auto' follows @nuxtjs/i18n's current language. Read lazily, on the first render: its plugin runs after
-    // this one
-    const appLocale = autoLocale
-      ? computed(() => {
-          const i18n = (nuxtApp as { $i18n?: I18n }).$i18n
-          const tag = i18n?.localeProperties?.value.language || i18n?.locale.value || ''
-          return localePresets[tag.toLowerCase().split('-')[0]!] ?? {}
-        })
-      : locale
+    // locale: 'auto' follows @nuxtjs/i18n's current language
+    const appLocale = autoLocale ? useAutoLocale(nuxtApp) : locale
 
     // isHydrating: the adaptive layouts and the composables render their first client frame like the server did
     nuxtApp.vueApp.use(createM3UI({ ...options, ...(plugins.length ? { plugins } : {}), locale: appLocale, cookies, initialState, isHydrating: () => !!nuxtApp.isHydrating }))
